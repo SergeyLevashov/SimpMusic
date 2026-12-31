@@ -21,10 +21,12 @@ jobs:
           distribution: microsoft
           java-version: '21'
           cache: gradle
-      - name: Assemble FOSS diagnostic APK
+      - name: Export dependency license metadata
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon -PisFullBuild=false exportLibraryDefinitions androidApp:assembleDebug
+          ./gradlew --no-daemon -PisFullBuild=false :composeApp:exportLibraryDefinitions
+      - name: Assemble FOSS diagnostic APK
+        run: ./gradlew --no-daemon -PisFullBuild=false :androidApp:assembleDebug
       - name: Collect APK and checksum
         shell: bash
         run: |
