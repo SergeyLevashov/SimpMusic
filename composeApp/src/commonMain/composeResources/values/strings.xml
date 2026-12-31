@@ -189,6 +189,7 @@
     <string name="youtube_session_expired_title">YouTube sign-in expired</string>
     <string name="youtube_session_expired_message">SimpMusic can no longer use your YouTube account. Your library, playlists and recommendations need you to sign in again.</string>
     <string name="youtube_session_expired_sign_in">Sign in again</string>
+    <string name="youtube_session_validation_failed">Could not verify the YouTube session. Check the connection or sign in again. Your current account was not changed.</string>
     <string name="log_in_to_get_personally_data">Log in to get personally data</string>
     <string name="login_success">Login success</string>
     <string name="login_failed">Login failed</string>

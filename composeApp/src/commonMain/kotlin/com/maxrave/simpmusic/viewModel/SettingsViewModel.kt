@@ -65,6 +65,7 @@ import com.maxrave.domain.repository.LyricsRomanizerRepository
 import com.maxrave.domain.repository.PlaybackPositionRepository
 import com.maxrave.domain.repository.SongRepository
 import com.maxrave.domain.utils.LocalResource
+import com.maxrave.domain.utils.Resource
 import com.maxrave.logger.LogLevel
 import com.maxrave.logger.Logger
 import com.maxrave.simpmusic.expect.isOnUnmeteredNetwork
@@ -91,6 +92,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.core.component.inject
 import org.simpmusic.lastfm.isLastfmAvailable
 import org.simpmusic.librefm.completeLibrefmLogin
@@ -135,6 +137,8 @@ import simpmusic.composeapp.generated.resources.romanization_japanese_dict_ready
 import simpmusic.composeapp.generated.resources.smart_downloads_downloading
 import simpmusic.composeapp.generated.resources.smart_downloads_waiting_for_wifi
 import simpmusic.composeapp.generated.resources.warning
+import simpmusic.composeapp.generated.resources.youtube_session_expired_message
+import simpmusic.composeapp.generated.resources.youtube_session_validation_failed
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
 
@@ -2206,6 +2210,34 @@ class SettingsViewModel(
     fun setUsedAccount(acc: GoogleAccountEntity?) {
         viewModelScope.launch {
             if (acc != null) {
+                // A saved account is not proof of an accepted YouTube session.
+                // Keep the existing selection on a failed or inconclusive check.
+                val cookie = acc.cache.orEmpty()
+                val validation =
+                    if (cookie.isBlank()) {
+                        Resource.Success(false)
+                    } else {
+                        withTimeoutOrNull(12_000L) {
+                            accountRepository
+                                .isYouTubeSessionValid(cookie, acc.authUser, acc.pageId)
+                                .firstOrNull()
+                        }
+                    }
+                when {
+                    validation is Resource.Success && validation.data == true -> {
+                        Logger.i("Auth", "YouTube: selected account session verified")
+                    }
+                    validation is Resource.Success -> {
+                        Logger.w("Auth", "YouTube: selected account session expired")
+                        makeToast(getString(Res.string.youtube_session_expired_message))
+                        return@launch
+                    }
+                    else -> {
+                        Logger.w("Auth", "YouTube: selected account session could not be verified")
+                        makeToast(getString(Res.string.youtube_session_validation_failed))
+                        return@launch
+                    }
+                }
                 googleAccounts.value.data?.forEach {
                     accountRepository
                         .updateGoogleAccountUsed(it.email, false)

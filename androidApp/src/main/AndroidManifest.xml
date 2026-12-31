@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Session Lab diagnostic fork: distinct launcher identity. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -71,8 +72,8 @@
         android:allowBackup="false"
         android:appCategory="audio"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:icon="@drawable/session_lab_icon"
+        android:roundIcon="@drawable/session_lab_icon"
         android:label="@string/app_name"
         android:localeConfig="@xml/locale_config"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -214,8 +215,8 @@
             android:name=".AppIconLiquidGlass"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@drawable/session_lab_icon"
+            android:roundIcon="@drawable/session_lab_icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -229,8 +230,8 @@
             android:name=".AppIconOldSchool"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_old_school"
-            android:roundIcon="@mipmap/ic_launcher_old_school"
+            android:icon="@drawable/session_lab_icon"
+            android:roundIcon="@drawable/session_lab_icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -244,8 +245,8 @@
             android:name=".AppIconMinimalismLight"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_minimalism_light"
-            android:roundIcon="@mipmap/ic_launcher_minimalism_light"
+            android:icon="@drawable/session_lab_icon"
+            android:roundIcon="@drawable/session_lab_icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -259,8 +260,8 @@
             android:name=".AppIconMinimalismDark"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_minimalism_dark"
-            android:roundIcon="@mipmap/ic_launcher_minimalism_dark"
+            android:icon="@drawable/session_lab_icon"
+            android:roundIcon="@drawable/session_lab_icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -274,8 +275,8 @@
             android:name=".AppIconPixel"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_pixel"
-            android:roundIcon="@mipmap/ic_launcher_pixel"
+            android:icon="@drawable/session_lab_icon"
+            android:roundIcon="@drawable/session_lab_icon"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
