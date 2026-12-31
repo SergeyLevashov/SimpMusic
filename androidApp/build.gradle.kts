@@ -1,3 +1,4 @@
+// Session Lab: independent diagnostic build of upstream source.
 import java.util.Properties
 
 val isFullBuild: Boolean =
@@ -22,7 +23,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.maxrave.simpmusic"
+        applicationId = "io.sessionlab.player"
         minSdk = 26
         targetSdk = 36
         versionCode =

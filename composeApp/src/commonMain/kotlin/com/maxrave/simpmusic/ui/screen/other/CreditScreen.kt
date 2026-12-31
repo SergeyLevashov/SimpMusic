@@ -17,6 +17,7 @@
  * hosting service or app store.
  */
 
+// Modified for the Session Lab diagnostic fork.
 package com.maxrave.simpmusic.ui.screen.other
 
 import androidx.compose.foundation.Image
@@ -129,7 +130,7 @@ fun CreditScreen(
 
         // Developer - clickable, opens dev blog
         Text(
-            text = stringResource(Res.string.maxrave_dev),
+            text = "Based on SimpMusic by maxrave-dev - https://github.com/maxrave-dev/SimpMusic",
             style = typo().bodyMedium,
             textDecoration = TextDecoration.Underline,
             modifier =
@@ -142,7 +143,7 @@ fun CreditScreen(
 
         // App description
         Text(
-            text = stringResource(Res.string.credit_app),
+            text = "Session Lab is an independent diagnostic fork for testing account-session validation.",
             style = typo().bodyMedium,
             modifier =
                 Modifier
@@ -191,7 +192,7 @@ fun CreditScreen(
             // GitHub button
             TextButton(
                 onClick = {
-                    openUrl("https://github.com/maxrave-dev/SimpMusic")
+                    openUrl("https://github.com/SergeyLevashov/SimpMusic/tree/fix/session-validation")
                 },
                 modifier =
                     Modifier
@@ -205,7 +206,7 @@ fun CreditScreen(
             // Issue tracker button
             TextButton(
                 onClick = {
-                    openUrl("https://github.com/maxrave-dev/SimpMusic/issues")
+                    openUrl("https://github.com/SergeyLevashov/SimpMusic/issues")
                 },
                 modifier =
                     Modifier
