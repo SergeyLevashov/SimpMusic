@@ -1208,4 +1208,6 @@
     <string name="app_icon_minimalism_dark">Тёмный Минимализм</string>
     <string name="app_icon_pixel">Пиксель</string>
     <string name="app_icon_close_warning">Изменение значка приложения закроет ваше приложение. Открыть его снова с нового значка. Вы уверены?</string>
+    <string name="youtube_session_expired_message">Сессия YouTube истекла. Войди в аккаунт заново.</string>
+    <string name="youtube_session_validation_failed">Не удалось проверить сессию YouTube. Проверь подключение или войди заново. Текущий аккаунт не изменён.</string>
 </resources>
