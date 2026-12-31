@@ -32,14 +32,43 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          apk="$(find androidApp/build/outputs/apk/debug -type f -name '*.apk' -print -quit)"
-          test -n "$apk"
-          cp "$apk" dist/SessionLab-A57-debug.apk
-          (cd dist && sha256sum SessionLab-A57-debug.apk > SHA256SUMS.txt)
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          import shutil
+
+          root = Path("androidApp/build/outputs/apk/debug")
+          candidates = []
+          for apk in sorted(root.rglob("*.apk")):
+              with zipfile.ZipFile(apk) as archive:
+                  libs = [n for n in archive.namelist() if n.startswith("lib/") and n.endswith(".so")]
+                  abis = {name.split("/")[1] for name in libs}
+                  print(f"{apk.name}: {sorted(abis)}")
+                  if abis != {"arm64-v8a"}:
+                      continue
+                  # Inspect ELF class and machine, not just the ABI directory name.
+                  def is_arm64(name):
+                      with archive.open(name) as binary:
+                          head = binary.read(20)
+                      return (
+                          len(head) == 20
+                          and head[:4] == b"\x7fELF"
+                          and head[4] == 2
+                          and head[5] == 1
+                          and int.from_bytes(head[18:20], "little") == 183
+                      )
+                  if libs and all(is_arm64(name) for name in libs):
+                      candidates.append(apk)
+          if len(candidates) != 1:
+              raise SystemExit(f"Expected exactly one verified ARM64 APK; found {len(candidates)}")
+          shutil.copyfile(candidates[0], "dist/SessionLab-A57-arm64.apk")
+          print(f"Verified AArch64: {candidates[0]}")
+          PY
+          (cd dist && sha256sum SessionLab-A57-arm64.apk > SHA256SUMS.txt)
       - name: Upload diagnostic APK
         uses: actions/upload-artifact@v4
         with:
-          name: SessionLab-A57-debug
+          name: SessionLab-A57-arm64
           path: dist/
           if-no-files-found: error
           retention-days: 30
