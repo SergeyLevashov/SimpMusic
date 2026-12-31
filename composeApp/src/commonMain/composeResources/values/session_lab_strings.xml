@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="youtube_web_fallback_title">Track unavailable in this player</string>
+    <string name="youtube_web_fallback_message">The stream could not be loaded. Open the track on the official YouTube Music website and follow any sign-in instructions there.</string>
+    <string name="youtube_web_fallback_open">Open YouTube Music</string>
+    <string name="youtube_web_fallback_open_failed">Could not open YouTube Music.</string>
+</resources>

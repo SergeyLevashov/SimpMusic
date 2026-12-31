@@ -66,6 +66,7 @@ import com.maxrave.domain.data.model.streams.TimeLine
 import com.maxrave.domain.data.model.update.UpdateData
 import com.maxrave.domain.data.player.GenericCastState
 import com.maxrave.domain.data.player.LiveStreamRegistry
+import com.maxrave.domain.data.player.PlayerError
 import com.maxrave.domain.extension.decodeHtmlEntities
 import com.maxrave.domain.extension.isSong
 import com.maxrave.domain.extension.isVideo
@@ -235,6 +236,23 @@ class SharedViewModel(
 
     fun dismissYouTubeSessionExpired() {
         _youTubeSessionExpired.value = false
+    }
+
+    // A playback refusal is different from an expired account session. Offer only the
+    // official watch page; do not retry with another identity or transfer credentials.
+    private val _youTubeWebFallback = MutableStateFlow<String?>(null)
+    val youTubeWebFallback: StateFlow<String?> = _youTubeWebFallback.asStateFlow()
+
+    fun offerYouTubeWebFallback(error: PlayerError) {
+        if (error.errorCode != 403 && error.httpCode != 403) return
+        val videoId = mediaPlayerHandler.nowPlaying.value?.mediaId
+            ?.removePrefix(MERGING_DATA_TYPE.VIDEO) ?: return
+        if (!Regex("[A-Za-z0-9_-]{11}").matches(videoId)) return
+        _youTubeWebFallback.value = videoId
+    }
+
+    fun dismissYouTubeWebFallback() {
+        _youTubeWebFallback.value = null
     }
 
     private var youTubeSessionChecked = false
@@ -801,6 +819,7 @@ class SharedViewModel(
                     canvasJob?.cancel()
                     metadataRequested.clear()
                     _nowPlayingState.value = state
+                    _youTubeWebFallback.update { pending -> pending?.takeIf { it == state.track?.videoId } }
 
                     // Seed the timeline from METADATA as soon as the track is known, instead of
                     // waiting for the player. SimpleMediaState.Ready carries a duration and only

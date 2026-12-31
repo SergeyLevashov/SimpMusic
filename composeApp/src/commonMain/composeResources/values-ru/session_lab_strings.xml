@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="youtube_web_fallback_title">Трек недоступен в этом плеере</string>
+    <string name="youtube_web_fallback_message">Не удалось загрузить аудиопоток. Открой трек на официальном сайте YouTube Music и при необходимости подтверди вход там.</string>
+    <string name="youtube_web_fallback_open">Открыть YouTube Music</string>
+    <string name="youtube_web_fallback_open_failed">Не удалось открыть YouTube Music.</string>
+</resources>

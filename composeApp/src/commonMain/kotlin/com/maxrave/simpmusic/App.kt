@@ -199,6 +199,10 @@ import simpmusic.composeapp.generated.resources.yes
 import simpmusic.composeapp.generated.resources.youtube_session_expired_message
 import simpmusic.composeapp.generated.resources.youtube_session_expired_sign_in
 import simpmusic.composeapp.generated.resources.youtube_session_expired_title
+import simpmusic.composeapp.generated.resources.youtube_web_fallback_title
+import simpmusic.composeapp.generated.resources.youtube_web_fallback_message
+import simpmusic.composeapp.generated.resources.youtube_web_fallback_open
+import simpmusic.composeapp.generated.resources.youtube_web_fallback_open_failed
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalTime::class, ExperimentalFoundationApi::class)
@@ -223,6 +227,8 @@ fun App(
     val intent by viewModel.intent.collectAsStateWithLifecycle()
     val showNotificationPermissionDialog by viewModel.showNotificationPermissionDialog.collectAsStateWithLifecycle()
     val youTubeSessionExpired by viewModel.youTubeSessionExpired.collectAsStateWithLifecycle()
+    val youTubeWebFallback by viewModel.youTubeWebFallback.collectAsStateWithLifecycle()
+    val webFallbackOpenFailed = stringResource(Res.string.youtube_web_fallback_open_failed)
     // Every time the app comes on screen; the ViewModel stops asking once it has an answer.
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.checkYouTubeSession() }
 
@@ -302,7 +308,9 @@ fun App(
         shouldShowUpdateDialog || showWatchUpdateDialog || showNotificationPermissionDialog ||
             showDesktopNotificationPermissionDialog || sleepTimerState.isDone
     val showYouTubeSessionExpiredDialog = youTubeSessionExpired && !otherAppDialogOpen
-    val appDialogOpen = otherAppDialogOpen || showYouTubeSessionExpiredDialog
+    val webFallbackVideoId = youTubeWebFallback?.takeIf { it == nowPlayingData?.track?.videoId }
+    val showYouTubeWebFallbackDialog = webFallbackVideoId != null && !otherAppDialogOpen && !showYouTubeSessionExpiredDialog
+    val appDialogOpen = otherAppDialogOpen || showYouTubeSessionExpiredDialog || showYouTubeWebFallbackDialog
     val tipCoordinator = koinInject<FeatureTipCoordinator>()
     LaunchedEffect(appDialogOpen) { tipCoordinator.setHold("app_dialog", appDialogOpen) }
 
@@ -1042,6 +1050,28 @@ fun App(
                             isShowNowPlaylistScreen = false
                         }
                     }
+                }
+
+                if (showYouTubeWebFallbackDialog && webFallbackVideoId != null) {
+                    AlertDialog(
+                        onDismissRequest = viewModel::dismissYouTubeWebFallback,
+                        title = { Text(stringResource(Res.string.youtube_web_fallback_title)) },
+                        text = { Text(stringResource(Res.string.youtube_web_fallback_message)) },
+                        confirmButton = {
+                            TextButton(onClick = {
+                                viewModel.dismissYouTubeWebFallback()
+                                runCatching { openUrl("https://music.youtube.com/watch?v=$webFallbackVideoId") }
+                                    .onFailure { viewModel.makeToast(webFallbackOpenFailed) }
+                            }) {
+                                Text(stringResource(Res.string.youtube_web_fallback_open))
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(onClick = viewModel::dismissYouTubeWebFallback) {
+                                Text(stringResource(Res.string.later))
+                            }
+                        },
+                    )
                 }
 
                 if (showYouTubeSessionExpiredDialog) {

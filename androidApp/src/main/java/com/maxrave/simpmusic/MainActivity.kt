@@ -344,6 +344,7 @@ class MainActivity : AppCompatActivity() {
         com.maxrave.media3.di
             .startService(this@MainActivity, serviceConnection)
         mediaPlayerHandler.pushPlayerError = { it ->
+            viewModel.offerYouTubeWebFallback(it)
             pushPlayerError(it)
         }
         mediaPlayerHandler.showToast = { type ->
