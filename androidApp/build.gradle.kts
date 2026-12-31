@@ -15,8 +15,6 @@ plugins {
 }
 
 android {
-    val abis = arrayOf("arm64-v8a")
-
     namespace = "com.maxrave.simpmusic"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
@@ -92,14 +90,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            splits {
-                abi {
-                    isEnable = true
-                    reset()
-                    isUniversalApk = false
-                    include(*abis)
-                }
-            }
         }
         debug {
             isMinifyEnabled = false
